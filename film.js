@@ -100,9 +100,15 @@
   // ---------- the picture box: 16:9 cover (desktop) or 9:16 cover (phone); layers and frames share it ----------
   let vw = 0, vh = 0, dpr = 1, box = { x: 0, y: 0, w: 1, h: 1 }, lastKey = "";
   function placeBox() {
-    const ar = kind === "m" ? 9 / 16 : 16 / 9;
-    const w = Math.max(vw, vh * ar), h = w / ar;
-    box = { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+    if (kind === "m") {
+      // phone: the picture is always the full width (never cropped at the sides: the burst is wide); the frames' own black
+      // padding fills above and below, and a short phone simply shows less of that black
+      const w = vw, h = w * 16 / 9;
+      box = { x: 0, y: h < vh ? (vh - h) * 0.3 : (vh - h) / 2, w, h };
+    } else {
+      const w = Math.max(vw, vh * 16 / 9), h = w * 9 / 16;
+      box = { x: (vw - w) / 2, y: (vh - h) / 2, w, h };
+    }
     layers.forEach((l, i) => {
       Object.assign(l.style, { left: box.x + "px", top: box.y + "px", width: box.w + "px", height: box.h + "px" });
       l.querySelectorAll("img").forEach((im) => (im.sizes = Math.round(box.w) + "px"));
@@ -117,7 +123,7 @@
   // each word spans a set share of the picture box
   function sizeWords() {
     words.forEach((w, i) => {
-      const share = kind === "m" ? 0.92 : [0.56, 0.64, 0.58][i];
+      const share = kind === "m" ? 0.88 : [0.56, 0.64, 0.58][i];
       w.style.fontSize = "100px";
       const r = w.scrollWidth / 100;
       w.style.fontSize = ((box.w * share) / Math.max(1, r)).toFixed(1) + "px";

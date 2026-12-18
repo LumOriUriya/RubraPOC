@@ -165,8 +165,10 @@ html[data-motion="off"] .seq li[data-k="3"] .word { left: 50%; top: 44%; }
 html[data-motion="off"] .seq-t { padding: 28px var(--side) 72px; max-width: calc(760px + 2 * var(--side)); }
 html[data-motion="off"] .seq .cap { margin-top: 14px; }
 @media (max-aspect-ratio: 1/1) {
-  html[data-motion="off"] .seq figure { aspect-ratio: 9 / 16; max-height: 82vh; width: 100%; }
-  html[data-motion="off"] .seq li .word { top: 21% !important; }
+  /* the 9:16 phone framing, trimmed of most of its black padding (the subject band is the top 3-78%) */
+  html[data-motion="off"] .seq figure { aspect-ratio: 3 / 4; width: 100%; }
+  html[data-motion="off"] .seq figure img { object-position: 50% 12%; }
+  html[data-motion="off"] .seq li .word { top: 24% !important; }
 }
 
 /* ---------- the range ---------- */
