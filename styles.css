@@ -177,7 +177,7 @@ html[data-motion="off"] .seq .cap { margin-top: 14px; }
 .bottle { position: relative; display: flex; overflow: hidden; background: var(--c); color: var(--ink); border-radius: 4px; }
 .bottle.first { grid-column: span 2; grid-row: span 2; }
 /* the pomegranate card: the photo sits at the bottom on its own black, the name on the black above it */
-.b-img { position: absolute; inset: auto 0 0 0; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.b-img { position: absolute; inset: auto 0 0 0; width: 100%; height: 72%; object-fit: cover; object-position: 52% 72%; }
 .bottle.has-img { background: #000; }
 .bottle.has-img::after { content: ""; position: absolute; inset: auto 0 0 0; height: 22%; background: linear-gradient(to top, rgba(0, 0, 0, .82), rgba(0, 0, 0, 0)); pointer-events: none; }
 .b-body { position: relative; z-index: 1; display: flex; flex-direction: column; width: 100%; padding: 28px; }

@@ -140,7 +140,7 @@
     const x0 = side + textW + vw * 0.03, x1 = vw - Math.max(64, side * 0.6);
     [1, 2, 3].forEach((k) => {
       const s = F.subj[k], sw = (s[2] - s[0]) * box.w, sh = (s[3] - s[1]) * box.h;
-      const z = Math.min(1, (x1 - x0) / sw, (vh - 96) / sh);
+      const z = Math.min(1, (x1 - x0) / sw, (vh - 168) / sh); // the top clears the header and the soft edge
       const c = (s[0] + s[2]) / 2, X = (x0 + x1) / 2, Xd = rtl ? vw - X : X;
       const tx = Xd - (vw / 2 + (box.x + c * box.w - vw / 2) * z);
       cams[k] = [z, tx];
