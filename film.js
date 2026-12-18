@@ -92,7 +92,9 @@
       if (i > 0) set(st, n, false);
       set(cut, n, true);
       l.dataset.ready = "0";
-      Promise.all([st, cut].map((im) => (im.decode ? im.decode() : Promise.resolve()))).then(() => (l.dataset.ready = "1"), () => {});
+      // decode() rejects when the srcset candidate changes mid-decode (placeBox sets sizes): then wait for load and decode again
+      const dec = (im, n = 3) => (im.decode ? im.decode() : Promise.resolve()).catch(() => n > 0 ? new Promise((r) => (im.complete ? r() : im.addEventListener("load", r, { once: true }))).then(() => dec(im, n - 1)) : null);
+      Promise.all([st, cut].map((im) => dec(im))).then(() => (l.dataset.ready = "1"));
     });
     placeBox();
   }
