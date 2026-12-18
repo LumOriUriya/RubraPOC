@@ -96,8 +96,10 @@ select.lang option { color: #111; background: #fff; }
 @media (max-aspect-ratio: 1/1) { .film { height: 360vh; } }
 .stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--black); }
 .vis, .cam, .frames { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the camera: its edges melt into the stage black, so a zoomed-out or shifted frame never shows a seam */
-.cam { transform-origin: 50% 50%; will-change: transform;
+/* the camera: the photo edges melt into the stage black, so a zoomed-out or shifted frame never shows a seam */
+.cam { transform-origin: 50% 50%; will-change: transform; }
+/* the soft edge sits on the photo layers only (canvas and stills), never on the words, so a shifted camera can't cut a letter */
+.frames, .layer .still {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
 .frames { display: block; }
@@ -127,6 +129,7 @@ html[lang="ar"] .hl { line-height: 1.3; }
 
 /* chapter dots: vertical, inline end */
 .dots { position: absolute; inset-inline-end: max(10px, calc(var(--side) - 34px)); top: 50%; transform: translateY(-50%); }
+html[dir="rtl"] .dots { inset-inline-end: calc(max(10px, calc(var(--side) - 34px)) + 24px); } /* clear of the word's first letter */
 .dots ol { display: flex; flex-direction: column; gap: 6px; }
 .dots button { display: block; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
 .dots button::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 1.5px solid rgba(244, 236, 230, .85); transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }

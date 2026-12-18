@@ -118,15 +118,22 @@
       const [cx, cy] = kind === "m" ? F.mword[k] : [(s[0] + s[2]) / 2, k === 3 ? 0.44 : (s[1] + s[3]) / 2];
       w.style.left = cx * 100 + "%"; w.style.top = cy * 100 + "%";
     });
-    sizeWords(); fitCam();
+    fitCam(); sizeWords();
   }
-  // each word spans a set share of the picture box
+  // phone: each word spans 88% of the picture box, high behind the subject.
+  // desktop: each word spans 88% of the STAGE on screen (the camera's zoom is divided out), centred behind the subject but kept
+  // inside 6%-94% of the stage, so at least half of each letterform shows on both sides of the fruit.
   function sizeWords() {
     words.forEach((w, i) => {
-      const share = kind === "m" ? 0.88 : [0.56, 0.64, 0.58][i];
       w.style.fontSize = "100px";
       const r = w.scrollWidth / 100;
-      w.style.fontSize = ((box.w * share) / Math.max(1, r)).toFixed(1) + "px";
+      if (kind === "m") { w.style.fontSize = ((box.w * 0.88) / Math.max(1, r)).toFixed(1) + "px"; return; }
+      const k = i + 1, [z, tx] = cams[k], s = F.subj[k], W = vw * 0.88;
+      const subjX = vw / 2 + (box.x + ((s[0] + s[2]) / 2) * box.w - vw / 2) * z + tx;   // subject centre on screen
+      const X = clamp(subjX, W / 2 + vw * 0.06, vw - W / 2 - vw * 0.06 + 1e-6) || vw / 2;
+      const u = (X - tx - vw / 2) / z + vw / 2 - box.x;                                  // the same point inside the layer
+      w.style.fontSize = (W / z / Math.max(1, r)).toFixed(1) + "px";
+      w.style.left = u.toFixed(1) + "px";
     });
   }
   // desktop camera per hold: the largest zoom (≤ 1) that fits the subject between the headline column and the chapter dots,
@@ -262,7 +269,7 @@
     }, 120);
   });
   window.addEventListener("load", () => { if (html.dataset.motion !== "off") layout(); });
-  if (document.fonts) document.fonts.ready.then(() => { if (html.dataset.motion !== "off") { sizeWords(); fitCam(); } });
+  if (document.fonts) document.fonts.ready.then(() => { if (html.dataset.motion !== "off") { fitCam(); sizeWords(); } });
   document.addEventListener("motionchange", () => { if (html.dataset.motion === "off") stop(); else { init(); start(); } });
   // test hook (read-only): where each hold sits, what is drawn, whether a layer has decoded, the subject rectangle on screen
   window.RUBRA_FILM = {

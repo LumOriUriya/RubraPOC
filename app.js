@@ -136,7 +136,7 @@
     if (html.dataset.motion !== "off") return;
     const ph = matchMedia("(max-aspect-ratio: 1/1)").matches;
     document.querySelectorAll(".seq .word").forEach((w, i) => {
-      const fig = w.parentElement, share = ph ? 0.88 : [0.56, 0.64, 0.58][i];
+      const fig = w.parentElement, share = 0.88;
       w.style.fontSize = "100px";
       w.style.fontSize = ((fig.clientWidth * share) / Math.max(1, w.scrollWidth / 100)).toFixed(1) + "px";
     });
