@@ -99,11 +99,16 @@ select.lang option { color: #111; background: #fff; }
 /* the camera: the photo edges melt into the stage black, so a zoomed-out or shifted frame never shows a seam */
 .cam { transform-origin: 50% 50%; will-change: transform; }
 /* the soft edge sits on the photo layers only (canvas and stills), never on the words, so a shifted camera can't cut a letter */
-.frames, .layer .still {
+.frames, .layer .still, .layer .lvb {
   -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
 .frames { display: block; }
-.layer { position: absolute; opacity: 0; transition: opacity .2s ease-out; pointer-events: none; }
+.layer { position: absolute; opacity: 0; transition: opacity .3s ease-out; pointer-events: none; }
+/* living hold loop: picture canvas over the still, matted-subject canvas over the cut-out (the word stays between them) */
+.layer .lv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .35s ease-out; }
+.layer.live .lv { opacity: 1; }
+.layer .cut { transition: opacity .35s ease-out; }
+.layer.live .cut { opacity: 0; }
 .layer.on { opacity: 1; }
 .layer .still, .layer .cut, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .layer img { object-fit: cover; }

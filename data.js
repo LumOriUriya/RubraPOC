@@ -45,7 +45,7 @@ window.DAY = [
 // The desktop camera fits each subject beside the headline column (never behind it), and its frame edges melt into black.
 window.FILM = {
   frames: 121,
-  hold: { d: 52, m: 46 },
+  hold: { d: 30, m: 28 },  // short holds: most of the scroll is moving footage; the holds themselves loop live video
   subj: { 1: [0.30, 0.10, 0.70, 0.84], 2: [0.15, 0.04, 0.82, 0.95], 3: [0.24, 0.06, 0.78, 0.92] },
   // phone: where the outline word sits in the 9:16 picture box (x, y): high, so the crown, the burst or the bottle neck cuts through it
   mword: { 1: [0.5, 0.2], 2: [0.5, 0.21], 3: [0.5, 0.22] },
