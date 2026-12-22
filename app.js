@@ -131,11 +131,10 @@
     if (Array.isArray(rows) && rows.length) { products = rows; renderRange(); renderCleanse(); renderSteppers(); update(); }
   });
 
-  // ---------- reduced motion: the still sequence keeps its words, filled and static, sized to the picture ----------
+  // ---------- motion off: each chapter shows its still with the giant word (filled, static) and the cut-out on top ----------
   function sizeSeqWords() {
     if (html.dataset.motion !== "off") return;
-    const ph = matchMedia("(max-aspect-ratio: 1/1)").matches;
-    document.querySelectorAll(".seq .word").forEach((w, i) => {
+    document.querySelectorAll(".film .word").forEach((w) => {
       const fig = w.parentElement, share = 0.88;
       w.style.fontSize = "100px";
       w.style.fontSize = ((fig.clientWidth * share) / Math.max(1, w.scrollWidth / 100)).toFixed(1) + "px";
@@ -145,6 +144,21 @@
   window.addEventListener("resize", sizeSeqWords);
   document.addEventListener("motionchange", sizeSeqWords);
   if (document.fonts) document.fonts.ready.then(sizeSeqWords);
+
+  // ---------- chapter dots: shown while the film is on screen; each jumps to its chapter; the one in view is current ----------
+  const dots = $("dots"), holds = [...film.querySelectorAll(".hold")];
+  dots.querySelector("ol").innerHTML = holds.map((h) => { const k = h.dataset.k; return `<li><button type="button" data-k="${k}" aria-label="${esc(t("stageN", { n: k, t: t("s" + k) }))}"></button></li>`; }).join("");
+  const dotBtns = [...dots.querySelectorAll("button")];
+  dots.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    $("ch" + b.dataset.k).scrollIntoView({ behavior: html.dataset.motion === "off" ? "auto" : "smooth", block: "start" });
+  });
+  new IntersectionObserver((es) => es.forEach((e) => dots.classList.toggle("on", e.isIntersecting)), { rootMargin: "-45% 0px -45% 0px" }).observe(film);
+  const dotIO = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    dotBtns.forEach((b) => (b.dataset.k === e.target.dataset.k ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current")));
+  }), { rootMargin: "-40% 0px -40% 0px" });
+  holds.forEach((h) => dotIO.observe(h));
 
   // ---------- order form → rubra.orders (anon insert only) ----------
   $("consentLabel").innerHTML = esc(t("fConsent")).replace("{privacy}", `<a href="privacy.html">${esc(t("privacyLink"))}</a>`);

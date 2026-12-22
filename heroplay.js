@@ -1,6 +1,6 @@
 // Hero film helpers (2026-12-20). The hero plays the full product film as one muted, looping video from the first second.
 // 1) Autoplay blocked (iOS Low Power, data saver): the first touch, click or key starts the hero video.
-// 2) Reduced motion / motion switched off: the first still shows a play button that turns motion on and returns to the hero.
+// 2) Reduced motion / motion switched off: the hero still shows a play button that turns motion on and returns to the hero.
 // Pausing stays with the site's own motion switch (#motionBtn), which stops the film and its videos (WCAG 2.2.2).
 (function () {
   const html = document.documentElement;
@@ -19,7 +19,7 @@
   function sync() {
     const off = html.dataset.motion === "off";
     if (off && !btn) {
-      const fig = document.querySelector("#seq li figure") || document.querySelector("#seq li");
+      const fig = document.querySelector("#ch1 .fig");
       const mb = document.getElementById("motionBtn");
       if (!fig || !mb) return;
       btn = document.createElement("button");

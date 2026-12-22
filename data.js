@@ -38,15 +38,3 @@ window.DAY = [
   { time: "18:00", slug: "watermelon-mint" },
   { time: "20:00", slug: "pomegranate" },
 ];
-
-// Scroll film. Clips: 121 frames each (24 fps), in sprite atlases of 8 (film/d 1920x1080, film/m 608x1080 with the phone framing baked in).
-// Section 420vh desktop / 360vh phone. Timeline: hold1, k1, hold2, k2, hold3; the holds are fixed, the clips share the rest.
-// subj: the subject box of each still (share of the frame: x0, y0, x1, y1), measured from its matte by tools/assets.py.
-// The desktop camera fits each subject beside the headline column (never behind it), and its frame edges melt into black.
-window.FILM = {
-  frames: 121,
-  hold: { d: 30, m: 28 },  // short holds: most of the scroll is moving footage; the holds themselves loop live video
-  subj: { 1: [0.30, 0.10, 0.70, 0.84], 2: [0.15, 0.04, 0.82, 0.95], 3: [0.24, 0.06, 0.78, 0.92] },
-  // phone: where the outline word sits in the 9:16 picture box (x, y): high, so the crown, the burst or the bottle neck cuts through it
-  mword: { 1: [0.5, 0.2], 2: [0.5, 0.21], 3: [0.5, 0.22] },
-};

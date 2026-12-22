@@ -28,11 +28,18 @@
       document.head.appendChild(k);
     })();
   </script>
-  <link rel="preload" as="image" href="img/g1-1920.webp" imagesrcset="img/g1-1920.webp 1920w, img/g1-3840.webp 3840w" imagesizes="max(100vw, 177.78vh)" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
-  <link rel="preload" as="image" href="img/g1-m720.webp" imagesrcset="img/g1-m720.webp 720w, img/g1-m1215.webp 1215w" imagesizes="max(100vw, 56.25vh)" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" as="image" href="video/hero-d.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high" />
+  <link rel="preload" as="image" href="video/hero-m.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
+  <script>
+    // every video gets the poster for its framing (phone 9:16 or desktop 16:9); motion off: the hero never autoplays
+    window.VPOSTER = function (v) {
+      v.poster = matchMedia("(max-aspect-ratio: 1/1)").matches ? v.dataset.pm : v.dataset.pd;
+      if (document.documentElement.dataset.motion === "off" && v.autoplay) { v.autoplay = false; v.removeAttribute("autoplay"); v.preload = "none"; }
+    };
+  </script>
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="fonts/fonts.css?v=20261218f" />
-  <link rel="stylesheet" href="styles.css?v=20261220hero" />
+  <link rel="stylesheet" href="styles.css?v=20261222v" />
 </head>
 <body>
   <a class="skip" href="#main" data-t="skip">Skip to content</a>
@@ -56,61 +63,56 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <!-- THE FILM: one fruit, the burst, the bottle; scrubbed by scroll -->
+    <!-- THE FILM (2026-12-22): one fruit, the burst, the bottle, as plain looping videos in a normal sequence of sections.
+         Each hold video has its giant word baked in BEHIND the subject; the HTML still, word and cut-out show when motion is off. -->
     <section class="film" id="film" aria-labelledby="h1">
-      <div class="stage" id="stage">
-        <div class="vis" aria-hidden="true">
-          <div class="cam" id="cam">
-            <canvas class="frames" id="frames"></canvas>
-            <div class="layer on" data-k="1">
-              <picture class="still">
-                <source media="(max-aspect-ratio: 1/1)" srcset="img/g1-m720.webp 720w, img/g1-m1215.webp 1215w" sizes="max(100vw, 56.25vh)" />
-                <img src="img/g1-1920.webp" srcset="img/g1-1920.webp 1920w, img/g1-3840.webp 3840w" sizes="max(100vw, 177.78vh)" alt="" fetchpriority="high" decoding="async" width="3840" height="2160" />
-              </picture>
-              <span class="word" lang="en" dir="ltr">RUBY</span>
-              <picture class="cut"><img alt="" decoding="async" width="3840" height="2160" /></picture>
-            </div>
-            <div class="layer" data-k="2">
-              <picture class="still"><img alt="" decoding="async" width="3840" height="2160" /></picture>
-              <span class="word" lang="en" dir="ltr">BURST</span>
-              <picture class="cut"><img alt="" decoding="async" width="3840" height="2160" /></picture>
-            </div>
-            <div class="layer" data-k="3">
-              <picture class="still"><img alt="" decoding="async" width="3840" height="2160" /></picture>
-              <span class="word" lang="en" dir="ltr">PRESS</span>
-              <picture class="cut"><img alt="" decoding="async" width="3840" height="2160" /></picture>
-            </div>
-          </div>
-          <div class="scrim" id="scrim"></div>
-          <div class="texts">
-            <p class="stxt on" data-k="1"><span class="hl" data-t="s1"></span><span class="cap" data-t="s1c"></span></p>
-            <p class="stxt" data-k="2"><span class="hl" data-t="s2"></span><span class="cap" data-t="s2c"></span></p>
-            <p class="stxt" data-k="3"><span class="hl" data-t="s3"></span><span class="cap" data-t="s3c"></span></p>
-          </div>
-          <p class="count" id="count"><bdi dir="ltr"><span id="countN">01</span> / 03</bdi></p>
-          <div class="loader" id="loader"><span class="ld-n" id="ldN">000</span><span class="ld-line"><i id="ldBar"></i></span></div>
+      <nav class="dots" id="dots" data-ta="aria-label:stagesNav" aria-label="Film chapters"><ol></ol></nav>
+      <div class="ch hold" id="ch1" data-k="1">
+        <figure class="fig">
+          <video class="pv" data-hero="1" muted loop playsinline autoplay preload="auto" aria-hidden="true" width="1600" height="900" data-pd="video/hero-d.webp" data-pm="video/hero-m.webp"><source media="(max-aspect-ratio: 1/1)" src="video/hero-m.mp4" type="video/mp4" /><source src="video/hero-d.mp4" type="video/mp4" /></video>
+          <script>VPOSTER(document.currentScript.previousElementSibling)</script>
+          <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="img/g1-m720.webp 720w, img/g1-m1215.webp 1215w" sizes="100vw" /><img src="img/g1-1920.webp" srcset="img/g1-1920.webp 1920w, img/g1-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <span class="word" lang="en" dir="ltr" aria-hidden="true">RUBY</span>
+          <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g1-cut-m720.webp 720w, img/g1-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g1-cut-1920.webp" srcset="img/g1-cut-1920.webp 1920w, img/g1-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <div class="scrim"></div>
+        </figure>
+        <div class="txt">
+          <h1 id="h1"><span class="hl" data-t="s1"></span> <span class="cap" data-t="s1c"></span></h1>
+          <p class="count"><bdi dir="ltr"><span class="count-n">01</span> / 03</bdi></p>
         </div>
-        <nav class="dots" id="dots" data-ta="aria-label:stagesNav" aria-label="Film chapters"><ol></ol></nav>
       </div>
-
-      <!-- the same three chapters as text (screen readers; and the visible sequence when motion is off: the words are static and filled) -->
-      <ol class="seq" id="seq">
-        <li data-k="1"><figure>
-            <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g1-m720.webp 720w, img/g1-m1215.webp 1215w" sizes="100vw" /><img src="img/g1-1920.webp" srcset="img/g1-1920.webp 1920w, img/g1-3840.webp 3840w" sizes="100vw" data-ta="alt:a1" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
-            <span class="word" lang="en" dir="ltr" aria-hidden="true">RUBY</span>
-            <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g1-cut-m720.webp 720w, img/g1-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g1-cut-1920.webp" srcset="img/g1-cut-1920.webp 1920w, img/g1-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture></figure>
-          <div class="seq-t"><h1 id="h1"><span class="hl" data-t="s1"></span> <span class="cap" data-t="s1c"></span></h1></div></li>
-        <li data-k="2"><figure>
-            <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g2-m720.webp 720w, img/g2-m1215.webp 1215w" sizes="100vw" /><img src="img/g2-1920.webp" srcset="img/g2-1920.webp 1920w, img/g2-3840.webp 3840w" sizes="100vw" data-ta="alt:a2" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
-            <span class="word" lang="en" dir="ltr" aria-hidden="true">BURST</span>
-            <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g2-cut-m720.webp 720w, img/g2-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g2-cut-1920.webp" srcset="img/g2-cut-1920.webp 1920w, img/g2-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture></figure>
-          <div class="seq-t"><h2><span class="hl" data-t="s2"></span> <span class="cap" data-t="s2c"></span></h2></div></li>
-        <li data-k="3"><figure>
-            <picture><source media="(max-aspect-ratio: 1/1)" srcset="img/g3-m720.webp 720w, img/g3-m1215.webp 1215w" sizes="100vw" /><img src="img/g3-1920.webp" srcset="img/g3-1920.webp 1920w, img/g3-3840.webp 3840w" sizes="100vw" data-ta="alt:a3" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
-            <span class="word" lang="en" dir="ltr" aria-hidden="true">PRESS</span>
-            <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g3-cut-m720.webp 720w, img/g3-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g3-cut-1920.webp" srcset="img/g3-cut-1920.webp 1920w, img/g3-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture></figure>
-          <div class="seq-t"><h2><span class="hl" data-t="s3"></span> <span class="cap" data-t="s3c"></span></h2></div></li>
-      </ol>
+      <div class="ch clip" aria-hidden="true">
+        <figure class="fig"><video class="pv" muted loop playsinline preload="none" width="1600" height="900" data-pd="video/clip1-d.webp" data-pm="video/clip1-m.webp"><source media="(max-aspect-ratio: 1/1)" src="video/clip1-m.mp4" type="video/mp4" /><source src="video/clip1-d.mp4" type="video/mp4" /></video></figure>
+      </div>
+      <div class="ch hold" id="ch2" data-k="2">
+        <figure class="fig">
+          <video class="pv" muted loop playsinline preload="none" aria-hidden="true" width="1600" height="900" data-pd="video/hold2-d.webp" data-pm="video/hold2-m.webp"><source media="(max-aspect-ratio: 1/1)" src="video/hold2-m.mp4" type="video/mp4" /><source src="video/hold2-d.mp4" type="video/mp4" /></video>
+          <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="img/g2-m720.webp 720w, img/g2-m1215.webp 1215w" sizes="100vw" /><img src="img/g2-1920.webp" srcset="img/g2-1920.webp 1920w, img/g2-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <span class="word" lang="en" dir="ltr" aria-hidden="true">BURST</span>
+          <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g2-cut-m720.webp 720w, img/g2-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g2-cut-1920.webp" srcset="img/g2-cut-1920.webp 1920w, img/g2-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <div class="scrim"></div>
+        </figure>
+        <div class="txt">
+          <h2><span class="hl" data-t="s2"></span> <span class="cap" data-t="s2c"></span></h2>
+          <p class="count"><bdi dir="ltr"><span class="count-n">02</span> / 03</bdi></p>
+        </div>
+      </div>
+      <div class="ch clip" aria-hidden="true">
+        <figure class="fig"><video class="pv" muted loop playsinline preload="none" width="1600" height="900" data-pd="video/clip2-d.webp" data-pm="video/clip2-m.webp"><source media="(max-aspect-ratio: 1/1)" src="video/clip2-m.mp4" type="video/mp4" /><source src="video/clip2-d.mp4" type="video/mp4" /></video></figure>
+      </div>
+      <div class="ch hold" id="ch3" data-k="3">
+        <figure class="fig">
+          <video class="pv" muted loop playsinline preload="none" aria-hidden="true" width="1600" height="900" data-pd="video/hold3-d.webp" data-pm="video/hold3-m.webp"><source media="(max-aspect-ratio: 1/1)" src="video/hold3-m.mp4" type="video/mp4" /><source src="video/hold3-d.mp4" type="video/mp4" /></video>
+          <picture class="still"><source media="(max-aspect-ratio: 1/1)" srcset="img/g3-m720.webp 720w, img/g3-m1215.webp 1215w" sizes="100vw" /><img src="img/g3-1920.webp" srcset="img/g3-1920.webp 1920w, img/g3-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <span class="word" lang="en" dir="ltr" aria-hidden="true">PRESS</span>
+          <picture class="cut"><source media="(max-aspect-ratio: 1/1)" srcset="img/g3-cut-m720.webp 720w, img/g3-cut-m1215.webp 1215w" sizes="100vw" /><img src="img/g3-cut-1920.webp" srcset="img/g3-cut-1920.webp 1920w, img/g3-cut-3840.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" width="3840" height="2160" /></picture>
+          <div class="scrim"></div>
+        </figure>
+        <div class="txt">
+          <h2><span class="hl" data-t="s3"></span> <span class="cap" data-t="s3c"></span></h2>
+          <p class="count"><bdi dir="ltr"><span class="count-n">03</span> / 03</bdi></p>
+        </div>
+      </div>
     </section>
 
     <!-- THE RANGE -->
@@ -213,10 +215,10 @@
     </div>
   </footer>
 
-  <script src="data.js?v=20261218f"></script>
+  <script src="data.js?v=20261222v"></script>
   <script src="i18n.js?v=20261218f"></script>
-  <script src="app.js?v=20261218f"></script>
-  <script src="film.js?v=20261220hero"></script>
-  <script src="heroplay.js?v=1"></script>
+  <script src="app.js?v=20261222v"></script>
+  <script src="vid.js?v=1"></script>
+  <script src="heroplay.js?v=2"></script>
 </body>
 </html>
